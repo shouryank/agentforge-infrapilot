@@ -1,0 +1,43 @@
+{
+  "incident_id": "high_latency",
+  "issue": "vLLM inference latency is high after the latest deployment",
+  "k8s_events": [
+    {
+      "timestamp": "2026-06-30T19:46:00Z",
+      "type": "Normal",
+      "reason": "Created",
+      "message": "Created pod vllm-server-v120-7f495b6c9b-xxxxx",
+      "pod": "vllm-server-v120-7f495b6c9b-xxxxx"
+    }
+  ],
+  "prometheus_metrics": {
+    "latency_p95": 2.85,
+    "error_rate": 0.015,
+    "cpu_utilization": 0.45,
+    "memory_utilization": 0.52,
+    "gpu_utilization": 0.98,
+    "request_volume": 155.0
+  },
+  "vllm_metrics": {
+    "gpu_cache_usage_factor": 0.98,
+    "num_requests_waiting": 38,
+    "num_requests_running": 6,
+    "num_requests_swapped": 2,
+    "avg_prompt_throughput": 45.2,
+    "avg_generation_throughput": 8.4
+  },
+  "github_deployments": [
+    {
+      "timestamp": "2026-06-30T19:45:00Z",
+      "commit": "e4d2a1b",
+      "author": "ops-lead",
+      "tag": "v1.2.0-high-cache",
+      "status": "success",
+      "description": "Deploy vLLM config update: max_model_len increased to 8192, gpu_memory_utilization reduced to 0.70"
+    }
+  ],
+  "terraform_plan": {
+    "drift_detected": false,
+    "resource_drift": []
+  }
+}

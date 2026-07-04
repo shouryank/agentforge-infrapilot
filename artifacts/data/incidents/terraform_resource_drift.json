@@ -1,0 +1,42 @@
+{
+  "incident_id": "terraform_resource_drift",
+  "issue": "Resource drift in production vLLM cluster",
+  "k8s_events": [
+    {
+      "timestamp": "2026-06-30T18:30:00Z",
+      "type": "Normal",
+      "reason": "Evicted",
+      "message": "Pod vllm-server-76495b6c9b-defgh evicted due to node drain on gke-gpu-node-3",
+      "pod": "vllm-server-76495b6c9b-defgh"
+    }
+  ],
+  "prometheus_metrics": {
+    "latency_p95": 1.45,
+    "error_rate": 0.045,
+    "cpu_utilization": 0.88,
+    "memory_utilization": 0.92,
+    "gpu_utilization": 0.94,
+    "request_volume": 160.0
+  },
+  "vllm_metrics": {
+    "gpu_cache_usage_factor": 0.82,
+    "num_requests_waiting": 22,
+    "num_requests_running": 4,
+    "num_requests_swapped": 1,
+    "avg_prompt_throughput": 82.5,
+    "avg_generation_throughput": 18.2
+  },
+  "github_deployments": [],
+  "terraform_plan": {
+    "drift_detected": true,
+    "resource_drift": [
+      {
+        "resource_id": "google_container_node_pool.gpu_pool",
+        "attribute": "node_count",
+        "expected": "4",
+        "actual": "2",
+        "details": "Manual scale-down of GPU node pool via Google Cloud Console, reducing GKE GPU node instances from 4 to 2."
+      }
+    ]
+  }
+}

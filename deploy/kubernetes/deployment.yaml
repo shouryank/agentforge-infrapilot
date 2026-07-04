@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-server
+  namespace: default
+  labels:
+    app: vllm-server
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: vllm-server
+  template:
+    metadata:
+      labels:
+        app: vllm-server
+    spec:
+      containers:
+      - name: vllm-container
+        image: vllm/vllm-openai:v0.3.3
+        args:
+        - "--model"
+        - "meta-llama/Meta-Llama-3-8B-Instruct"
+        - "--port"
+        - "8000"
+        - "--gpu-memory-utilization"
+        - "0.90"
+        - "--max-model-len"
+        - "4096"
+        ports:
+        - containerPort: 8000
+          name: http
+        resources:
+          limits:
+            cpu: "8"
+            memory: 16Gi
+            nvidia.com/gpu: "1"
+          requests:
+            cpu: "4"
+            memory: 12Gi
+            nvidia.com/gpu: "1"
+        env:
+        - name: HUGGING_FACE_HUB_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: hf-token-secret
+              key: token

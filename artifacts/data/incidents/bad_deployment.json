@@ -1,0 +1,43 @@
+{
+  "incident_id": "bad_deployment",
+  "issue": "Why are vLLM requests failing?",
+  "k8s_events": [
+    {
+      "timestamp": "2026-06-30T19:41:00Z",
+      "type": "Normal",
+      "reason": "Created",
+      "message": "Created pod vllm-server-buggy-7f495b6c9b-xxxxx",
+      "pod": "vllm-server-buggy-7f495b6c9b-xxxxx"
+    }
+  ],
+  "prometheus_metrics": {
+    "latency_p95": 0.065,
+    "error_rate": 0.48,
+    "cpu_utilization": 0.42,
+    "memory_utilization": 0.44,
+    "gpu_utilization": 0.32,
+    "request_volume": 125.0
+  },
+  "vllm_metrics": {
+    "gpu_cache_usage_factor": 0.38,
+    "num_requests_waiting": 0,
+    "num_requests_running": 3,
+    "num_requests_swapped": 0,
+    "avg_prompt_throughput": 172.1,
+    "avg_generation_throughput": 41.5
+  },
+  "github_deployments": [
+    {
+      "timestamp": "2026-06-30T19:40:00Z",
+      "commit": "f9d3e2a",
+      "author": "backend-team",
+      "tag": "v1.2.0-buggy-release",
+      "status": "success",
+      "description": "Deploy bugfix release v1.2.0. Resolves chat model system prompts formatting"
+    }
+  ],
+  "terraform_plan": {
+    "drift_detected": false,
+    "resource_drift": []
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "gpu_cache_usage_factor": 0.42,
+  "num_requests_waiting": 0,
+  "num_requests_running": 4,
+  "num_requests_swapped": 0,
+  "avg_prompt_throughput": 180.5,
+  "avg_generation_throughput": 42.1
+}

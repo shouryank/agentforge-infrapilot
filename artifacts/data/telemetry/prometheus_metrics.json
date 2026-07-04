@@ -1,0 +1,8 @@
+{
+  "latency_p95": 0.045,
+  "error_rate": 0.001,
+  "cpu_utilization": 0.38,
+  "memory_utilization": 0.42,
+  "gpu_utilization": 0.45,
+  "request_volume": 120.0
+}

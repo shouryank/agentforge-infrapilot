@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": "2026-06-30T19:00:00Z",
+    "type": "Normal",
+    "reason": "ScalingReplicaSet",
+    "message": "Scaled up replica set vllm-server-76495b6c9b to 2",
+    "pod": "vllm-server-76495b6c9b-abcde"
+  },
+  {
+    "timestamp": "2026-06-30T19:01:00Z",
+    "type": "Normal",
+    "reason": "Started",
+    "message": "Started container vllm-container",
+    "pod": "vllm-server-76495b6c9b-abcde"
+  }
+]

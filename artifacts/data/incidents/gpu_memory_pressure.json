@@ -1,0 +1,34 @@
+{
+  "incident_id": "gpu_memory_pressure",
+  "issue": "Why are vLLM requests failing with out of memory?",
+  "k8s_events": [
+    {
+      "timestamp": "2026-06-30T19:56:00Z",
+      "type": "Warning",
+      "reason": "OOMKilled",
+      "message": "Pod container vllm-container was OOMKilled due to memory limit breach (limit: 16Gi)",
+      "pod": "vllm-server-76495b6c9b-abcde"
+    }
+  ],
+  "prometheus_metrics": {
+    "latency_p95": 1.95,
+    "error_rate": 0.35,
+    "cpu_utilization": 0.92,
+    "memory_utilization": 0.98,
+    "gpu_utilization": 1.0,
+    "request_volume": 240.0
+  },
+  "vllm_metrics": {
+    "gpu_cache_usage_factor": 1.0,
+    "num_requests_waiting": 142,
+    "num_requests_running": 16,
+    "num_requests_swapped": 12,
+    "avg_prompt_throughput": 32.1,
+    "avg_generation_throughput": 5.2
+  },
+  "github_deployments": [],
+  "terraform_plan": {
+    "drift_detected": false,
+    "resource_drift": []
+  }
+}

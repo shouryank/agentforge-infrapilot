@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  infrapilot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agentforge-infrapilot
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/workspace
+    environment:
+      - ENVIRONMENT=prod
+      - MOCK_DATA_DIR=/workspace/artifacts/data
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - VLLM_BASE_URL=${VLLM_BASE_URL:-}
+      - VLLM_API_KEY=${VLLM_API_KEY:-}
+    restart: always

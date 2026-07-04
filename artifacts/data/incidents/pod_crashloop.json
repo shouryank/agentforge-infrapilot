@@ -1,0 +1,50 @@
+{
+  "incident_id": "pod_crashloop",
+  "issue": "Why are the vLLM pods restarting?",
+  "k8s_events": [
+    {
+      "timestamp": "2026-06-30T19:52:00Z",
+      "type": "Warning",
+      "reason": "Failed",
+      "message": "Container vllm-container failed during startup; crashed with exit code 139 (Segmentation Fault)",
+      "pod": "vllm-server-v121-6f495b6c9b-xxxxx"
+    },
+    {
+      "timestamp": "2026-06-30T19:53:00Z",
+      "type": "Warning",
+      "reason": "BackOff",
+      "message": "Back-off restarting failed container vllm-container in pod vllm-server-v121-6f495b6c9b-xxxxx",
+      "pod": "vllm-server-v121-6f495b6c9b-xxxxx"
+    }
+  ],
+  "prometheus_metrics": {
+    "latency_p95": 0.0,
+    "error_rate": 1.0,
+    "cpu_utilization": 0.02,
+    "memory_utilization": 0.05,
+    "gpu_utilization": 0.0,
+    "request_volume": 45.0
+  },
+  "vllm_metrics": {
+    "gpu_cache_usage_factor": 0.0,
+    "num_requests_waiting": 0,
+    "num_requests_running": 0,
+    "num_requests_swapped": 0,
+    "avg_prompt_throughput": 0.0,
+    "avg_generation_throughput": 0.0
+  },
+  "github_deployments": [
+    {
+      "timestamp": "2026-06-30T19:50:00Z",
+      "commit": "c3b5a1f",
+      "author": "devops-engineer",
+      "tag": "v1.2.1-cuda12",
+      "status": "success",
+      "description": "Deploy release v1.2.1-cuda12. Upgrade base CUDA version to 12.4"
+    }
+  ],
+  "terraform_plan": {
+    "drift_detected": false,
+    "resource_drift": []
+  }
+}
