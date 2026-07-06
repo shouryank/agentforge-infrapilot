@@ -94,10 +94,8 @@ app = FastAPI(
 # Instrument OpenTelemetry
 FastAPIInstrumentor.instrument_app(app)
 
-# Instrument Prometheus Metrics
-@app.on_event("startup")
-async def startup_metrics():
-    Instrumentator().instrument(app).expose(app)
+# Instrument Prometheus Metrics on module load (prevents RuntimeError after application starts)
+Instrumentator().instrument(app).expose(app)
 
 # Endpoint for diagnostic run (Protected by verify_iam_auth dependency)
 @app.post("/diagnose", response_model=DiagnoseResponse, dependencies=[Depends(verify_iam_auth)])
