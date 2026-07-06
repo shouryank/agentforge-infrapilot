@@ -14,7 +14,7 @@ from opentelemetry.sdk.trace.export import SimpleSpanProcessor, ConsoleSpanExpor
 from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
 
 # Prometheus metrics imports
-from prometheus_fastapi_instrumentator import Instrumentor
+from prometheus_fastapi_instrumentator import Instrumentator
 
 from app.schemas import DiagnoseRequest, DiagnoseResponse
 from app.config import settings
@@ -97,7 +97,7 @@ FastAPIInstrumentor.instrument_app(app)
 # Instrument Prometheus Metrics
 @app.on_event("startup")
 async def startup_metrics():
-    Instrumentor().instrument(app).expose(app)
+    Instrumentator().instrument(app).expose(app)
 
 # Endpoint for diagnostic run (Protected by verify_iam_auth dependency)
 @app.post("/diagnose", response_model=DiagnoseResponse, dependencies=[Depends(verify_iam_auth)])
